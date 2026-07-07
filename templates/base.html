@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Basreng Nagih - Rajanya Basreng Pedas{% endblock %}</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800;900&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Material Symbols Outlined -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="bg-dark text-light selection-red">
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top custom-navbar">
+        <div class="container py-2">
+            <a class="navbar-brand brand-title" href="{{ url_for('home') }}">BASRENG NAGIH</a>
+            <button class="navbar-toggler border-0 text-primary" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="material-symbols-outlined text-danger">menu</span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.path == '/' %}active{% endif %}" href="{{ url_for('home') }}">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.path == '/products' %}active{% endif %}" href="{{ url_for('product_list') }}">Products</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('home') }}#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('home') }}#reviews">Reviews</a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center gap-3">
+                    <a href="{{ url_for('product_list') }}" class="nav-icon-btn text-decoration-none">
+                        <span class="material-symbols-outlined nav-icon">search</span>
+                    </a>
+                    <a href="{{ url_for('checkout') }}" class="nav-icon-btn text-decoration-none position-relative">
+                        <span class="material-symbols-outlined nav-icon">shopping_cart</span>
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size: 10px;">
+                            2
+                        </span>
+                    </a>
+                    <a href="#" class="nav-icon-btn text-decoration-none">
+                        <span class="material-symbols-outlined nav-icon">person</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content-wrapper">
+        {% block content %}{% endblock %}
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer mt-auto py-5 bg-black border-top border-secondary border-opacity-10">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <h4 class="brand-title text-danger mb-3">Basreng Nagih</h4>
+                    <p class="text-secondary">Rajanya basreng pedas yang bikin kamu nagih di setiap gigitan. Dibuat dengan cinta, ikan pilihan, dan racikan bumbu rahasia super pedas daun jeruk yang harum.</p>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h5 class="text-white mb-3">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="{{ url_for('home') }}" class="text-secondary text-decoration-none hover-danger">Home</a></li>
+                        <li class="mb-2"><a href="{{ url_for('product_list') }}" class="text-secondary text-decoration-none hover-danger">Products</a></li>
+                        <li class="mb-2"><a href="{{ url_for('home') }}#about" class="text-secondary text-decoration-none hover-danger">About Us</a></li>
+                        <li class="mb-2"><a href="{{ url_for('home') }}#reviews" class="text-secondary text-decoration-none hover-danger">Customer Reviews</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="text-white mb-3">Contact & Address</h5>
+                    <ul class="list-unstyled text-secondary">
+                        <li class="mb-2 d-flex align-items-center gap-2">
+                            <span class="material-symbols-outlined text-danger fs-6">location_on</span>
+                            <span>Bandung, Jawa Barat, Indonesia</span>
+                        </li>
+                        <li class="mb-2 d-flex align-items-center gap-2">
+                            <span class="material-symbols-outlined text-danger fs-6">mail</span>
+                            <span>info@basrengnagih.com</span>
+                        </li>
+                        <li class="mb-2 d-flex align-items-center gap-2">
+                            <span class="material-symbols-outlined text-danger fs-6">phone</span>
+                            <span>+62 812-3456-7890</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h5 class="text-white mb-3">Newsletter</h5>
+                    <p class="text-secondary text-sm">Dapatkan info promo terpedas dan diskon member eksklusif langsung di emailmu!</p>
+                    <form class="d-flex gap-2">
+                        <input type="email" class="form-control bg-dark border-secondary text-white" placeholder="Alamat Emailmu" required>
+                        <button class="btn btn-danger uppercase" type="submit">Gabung</button>
+                    </form>
+                </div>
+            </div>
+            <hr class="my-4 border-secondary border-opacity-10">
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="text-secondary mb-0">&copy; 2026 Basreng Nagih. All Rights Reserved.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end mt-3 mt-md-0">
+                    <div class="d-flex justify-content-center justify-content-md-end gap-3">
+                        <a href="#" class="social-link"><span class="material-symbols-outlined">face</span></a>
+                        <a href="#" class="social-link"><span class="material-symbols-outlined">photo_camera</span></a>
+                        <a href="#" class="social-link"><span class="material-symbols-outlined">play_circle</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

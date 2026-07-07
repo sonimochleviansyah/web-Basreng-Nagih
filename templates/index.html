@@ -1,0 +1,251 @@
+{% extends 'base.html' %}
+
+{% block title %}Basreng Nagih - Rajanya Basreng Pedas No.1{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section py-5 d-flex align-items-center position-relative overflow-hidden mb-5">
+    <div class="absolute-bg-glow"></div>
+    <div class="container py-lg-5 position-relative z-1">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6 text-center text-lg-start">
+                <span class="badge bg-danger text-uppercase tracking-widest px-3 py-2 mb-3 font-display">🔥 Sensasi Pedas Nagih</span>
+                <h1 class="display-large text-white mb-3">
+                    PILIH LEVEL <br><span class="text-danger italic">NAGIHMU!</span>
+                </h1>
+                <p class="lead text-secondary mb-4 font-body">
+                    Dari yang gurih kalem sampai yang bikin lidah kebakaran. Basreng premium buatan asli Bandung dengan bumbu rempah daun jeruk rahasia yang bikin kamu susah berhenti ngunyah!
+                </p>
+                <div class="d-flex flex-column flex-sm-row justify-content-center justify-content-lg-start gap-3">
+                    <a href="{{ url_for('product_list') }}" class="btn btn-danger btn-lg uppercase py-3 px-4">Lihat Produk</a>
+                    <a href="#about" class="btn btn-outline-light btn-lg py-3 px-4">Tentang Kami</a>
+                </div>
+            </div>
+            <div class="col-lg-6 text-center position-relative">
+                <div class="product-detail-img-container d-inline-block">
+                    <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuA1t7jcxVOpJR2b4Wi17fEbl58fBo2Vl7ixY8XetaDx2mq4GqvXxFCkJKYAv98x4cNPmva-vdv5o34_TRGUNXucK5nk2vTbRRIwRP-u4RkIXol80w99eG4Bac4hn5ga97SWOOhTGLkEOCQMCa-9NH_K8ZbfpojiXw-S-s3_5lVEYIFYLY4_JHJfg2fjlEoPIyGAYHbSSoauOgalQn6KmxmOl66OZ8aFafKaQp9B-6Mm3tAJAiXQxm_Xn24jy3nRbfGnALuBbpcp8hzD" 
+                         alt="Basreng Hot Level Floating" class="img-fluid product-detail-img" style="max-height: 420px;">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- About Section -->
+<section id="about" class="py-5 mb-5 border-top border-secondary border-opacity-10">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <div class="glass-card p-4 p-md-5 glow-red">
+                    <h2 class="text-white mb-4">RAJA KRIUK DAN REMPAH SEJATI</h2>
+                    <p class="text-secondary lead font-body">
+                        Basreng Nagih didirikan di kota kembang Bandung dari resep turun-temurun rahasia yang mengutamakan kualitas bakso ikan asli tanpa pengawet.
+                    </p>
+                    <p class="text-secondary font-body mb-4">
+                        Setiap butir basreng kami dipotong secara presisi, digoreng dengan minyak kelapa pilihan berkualitas tinggi untuk menghasilkan kriuk yang renyah sempurna (tidak keras!), lalu dibalur bumbu rempah alami yang diproduksi sendiri dengan cabai rawit murni kering dan rajangan daun jeruk segar yang harum segar.
+                    </p>
+                    <div class="row g-3">
+                        <div class="col-sm-6">
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="material-symbols-outlined text-danger fs-3">workspace_premium</span>
+                                <span class="text-white font-display font-weight-bold">Bahan Premium</span>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="material-symbols-outlined text-danger fs-3">health_and_safety</span>
+                                <span class="text-white font-display font-weight-bold">100% Halal & Bersih</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 text-center">
+                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBptzxt0RbOr-AieyhTsDPgPFMxEScv5buOKBe5gMZ4AsIVKXEYtKmPiCi8Hvik5Buj5SObVVNoDi3ql7MDjst2B2HSNnxC9kXVtGHjs7mSGNu23wPzGcRa9DPCRxIIZwcmQmk0gh3XyxORAqScAESfSNgs4i4sISWZvtm4h-kgik6oAOnUVAo5TxX4qmgVFcQ7Eh9sDYNweVoUe0buxpJxhsbnMgntiV1qaCm5SwFaNWVwgQ0NWITrRyWyBVzbjP_sIjpt5TFwZ3c5" 
+                     alt="Spicy Basreng Close Up" class="img-fluid rounded-4 shadow-lg border border-secondary border-opacity-10 max-height-350">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Best Sellers Section -->
+<section class="py-5 mb-5 border-top border-secondary border-opacity-10">
+    <div class="container text-center">
+        <h2 class="text-white mb-2 uppercase">Produk Best Seller</h2>
+        <p class="text-secondary mb-5">Pilihan favorit para pecinta pedas yang paling sering diburu!</p>
+        
+        <div class="row row-cols-1 row-cols-md-3 g-5 justify-content-center">
+            {% for product in best_sellers %}
+            <div class="col">
+                <div class="glass-card glow-red h-100 p-4 d-flex flex-column product-card position-relative">
+                    <div class="rating-badge d-flex align-items-center gap-1">
+                        <span class="material-symbols-outlined text-warning" style="font-size: 14px; font-variation-settings: 'FILL' 1;">star</span>
+                        <span>{{ product.rating }}</span>
+                    </div>
+                    {% if product.is_best_seller %}
+                    <span class="badge bg-danger position-absolute top-0 start-0 m-3 text-uppercase font-display" style="font-size: 10px; tracking: 0.1em;">BEST SELLER</span>
+                    {% endif %}
+                    
+                    <div class="product-image-wrapper">
+                        <img src="{{ product.image }}" alt="{{ product.name }}" class="img-fluid product-img">
+                    </div>
+                    
+                    <div class="flex-grow-1 d-flex flex-column">
+                        <div class="d-flex align-items-center gap-2 justify-content-center mb-2 text-danger">
+                            <div class="d-flex">
+                                {% for i in range(5) %}
+                                <span class="material-symbols-outlined text-sm" {% if i < product.spicy_level %}style="font-variation-settings: 'FILL' 1;"{% endif %}>
+                                    local_fire_department
+                                </span>
+                                {% endfor %}
+                            </div>
+                            <span class="text-xs text-uppercase tracking-widest font-display">Level {{ product.level }}</span>
+                        </div>
+                        <h3 class="text-white fs-4 mb-2">{{ product.name }}</h3>
+                        <p class="text-secondary small mb-4 flex-grow-1">{{ product.description[:100] }}...</p>
+                    </div>
+                    
+                    <div class="d-flex align-items-center justify-content-between mt-auto pt-3 border-top border-secondary border-opacity-10">
+                        <span class="text-danger font-display font-weight-bold fs-4">{{ product.price | rupiah }}</span>
+                        <a href="{{ url_for('product_detail', product_id=product.id) }}" class="btn btn-danger py-2 px-3">Beli Sekarang</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div class="mt-5">
+            <a href="{{ url_for('product_list') }}" class="btn btn-outline-light px-4 py-3 uppercase">Lihat Semua Produk</a>
+        </div>
+    </div>
+</section>
+
+<!-- Promotion Banner Section -->
+<section class="py-5 mb-5 border-top border-secondary border-opacity-10">
+    <div class="container">
+        <div class="glass-card glow-red overflow-hidden p-4 p-md-5 border-danger border-opacity-20 bg-gradient-red position-relative">
+            <div class="row align-items-center g-4 position-relative z-1">
+                <div class="col-lg-8 text-center text-lg-start">
+                    <h2 class="text-white mb-3 uppercase display-6 font-weight-black">DISKON 15% UNTUK PEMBELIAN PERTAMA!</h2>
+                    <p class="text-secondary mb-0 font-body">Gunakan kode kupon <strong class="text-danger font-display">PEDASNAGIH15</strong> saat melakukan pemesanan di checkout untuk menikmati diskon spesial member baru.</p>
+                </div>
+                <div class="col-lg-4 text-center text-lg-end">
+                    <a href="{{ url_for('product_list') }}" class="btn btn-danger btn-lg uppercase py-3 px-4">Ambil Promomu</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Customer Reviews Section -->
+<section id="reviews" class="py-5 mb-5 border-top border-secondary border-opacity-10">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="text-white mb-2 uppercase">Ulasan Pelanggan</h2>
+            <p class="text-secondary">Apa kata mereka yang sudah ketagihan dengan renyah pedasnya Basreng Nagih?</p>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="glass-card p-4 h-100 d-flex flex-column justify-content-between">
+                    <div>
+                        <div class="d-flex text-warning gap-1 mb-3">
+                            {% for i in range(5) %}
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                            {% endfor %}
+                        </div>
+                        <p class="text-secondary font-body">"Beneran nagih parah! Level 3-nya pas banget di lidah aku, pedes daun jeruknya harum seger bangeeet. Kriuknya pas, nggak bikin gigi sakit!"</p>
+                    </div>
+                    <div class="d-flex align-items-center gap-3 mt-4 pt-3 border-top border-secondary border-opacity-10">
+                        <div class="bg-danger text-dark rounded-circle d-flex align-items-center justify-content-center" style="width: 45px; height: 45px; font-weight: 800; font-family: var(--font-display);">AN</div>
+                        <div>
+                            <h5 class="text-white mb-0 font-display fs-6">Amelia N.</h5>
+                            <span class="text-secondary text-xs">Pecinta Basreng Bandung</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="glass-card p-4 h-100 d-flex flex-column justify-content-between">
+                    <div>
+                        <div class="d-flex text-warning gap-1 mb-3">
+                            {% for i in range(5) %}
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                            {% endfor %}
+                        </div>
+                        <p class="text-secondary font-body">"Buat yang gila pedes wajib cobain Level 5 (Extreme)! Pedesnya nendang abis, cabai setannya melimpah tapi tetep ada gurih ikannya yang kerasa. Mantap bener!"</p>
+                    </div>
+                    <div class="d-flex align-items-center gap-3 mt-4 pt-3 border-top border-secondary border-opacity-10">
+                        <div class="bg-danger text-dark rounded-circle d-flex align-items-center justify-content-center" style="width: 45px; height: 45px; font-weight: 800; font-family: var(--font-display);">R</div>
+                        <div>
+                            <h5 class="text-white mb-0 font-display fs-6">Rizky</h5>
+                            <span class="text-secondary text-xs">Spicy Food Hunter</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="glass-card p-4 h-100 d-flex flex-column justify-content-between">
+                    <div>
+                        <div class="d-flex text-warning gap-1 mb-3">
+                            {% for i in range(5) %}
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                            {% endfor %}
+                        </div>
+                        <p class="text-secondary font-body">"Gue suka banget sama yang Cheese Spicy! Keju premiumnya melimpah creamy berpadu tipis sama gurih pedes. Anak gue juga suka yang Original, nggak bosen nyemil ini."</p>
+                    </div>
+                    <div class="d-flex align-items-center gap-3 mt-4 pt-3 border-top border-secondary border-opacity-10">
+                        <div class="bg-danger text-dark rounded-circle d-flex align-items-center justify-content-center" style="width: 45px; height: 45px; font-weight: 800; font-family: var(--font-display);">DK</div>
+                        <div>
+                            <h5 class="text-white mb-0 font-display fs-6">Dewi K.</h5>
+                            <span class="text-secondary text-xs">Ibu Rumah Tangga</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+/* Section and Glow Backgrounds */
+.hero-section {
+    min-height: calc(100vh - 86px);
+}
+.absolute-bg-glow {
+    position: absolute;
+    top: -10%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 350px;
+    height: 350px;
+    background: radial-gradient(circle, rgba(255, 83, 91, 0.15) 0%, transparent 70%);
+    filter: blur(100px);
+    pointer-events: none;
+}
+.bg-gradient-red {
+    background: linear-gradient(135deg, rgba(255, 83, 91, 0.1) 0%, rgba(0,0,0,0) 100%);
+}
+.max-height-350 {
+    max-height: 350px;
+    object-fit: cover;
+}
+.social-link {
+    width: 40px;
+    height: 40px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 50%;
+    display: inline-flex;
+    align-items-center;
+    justify-content-center;
+    color: var(--on-surface-variant);
+    transition: all 0.3s ease;
+}
+.social-link:hover {
+    background: var(--primary-red);
+    color: #5b000e;
+    transform: translateY(-2px);
+}
+</style>
+{% endblock %}

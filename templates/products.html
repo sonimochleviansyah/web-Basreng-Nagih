@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+
+{% block title %}Katalog Pedas - Basreng Nagih{% endblock %}
+
+{% block content %}
+<main class="py-5">
+    <div class="container">
+        
+        <!-- Header Title Section -->
+        <section class="mb-5 text-center position-relative">
+            <div class="header-glow"></div>
+            <h1 class="display-large text-danger mb-3">
+                Pilih Level <br><span class="text-white italic">Nagihmu!</span>
+            </h1>
+            <p class="lead text-secondary max-w-700 mx-auto font-body">
+                Dari yang gurih kalem sampai yang bikin lidah kebakaran. Basreng premium buatan asli Bandung dengan bumbu rempah pilihan yang bikin susah berhenti ngunyah.
+            </p>
+        </section>
+
+        <!-- Filter Chips Section -->
+        <section class="mb-5 d-flex flex-wrap justify-content-center gap-2">
+            <button class="filter-btn active" id="btn-all" onclick="filterLevel('all')">Semua</button>
+            <button class="filter-btn" id="btn-0" onclick="filterLevel(0)">Level 0</button>
+            <button class="filter-btn" id="btn-2" onclick="filterLevel(2)">Level 2</button>
+            <button class="filter-btn" id="btn-3" onclick="filterLevel(3)">Level 3</button>
+            <button class="filter-btn" id="btn-4" onclick="filterLevel(4)">Level 4</button>
+            <button class="filter-btn" id="btn-5" onclick="filterLevel(5)">Level 5</button>
+        </section>
+
+        <!-- Product Grid -->
+        <section class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-5" id="product-grid">
+            {% for product in products %}
+            <div class="col product-item-col" data-level="{{ product.level }}">
+                <div class="glass-card glow-red h-100 p-4 d-flex flex-column product-card position-relative">
+                    
+                    <!-- Rating Badge -->
+                    <div class="rating-badge d-flex align-items-center gap-1">
+                        <span class="material-symbols-outlined text-warning" style="font-size: 14px; font-variation-settings: 'FILL' 1;">star</span>
+                        <span>{{ product.rating }}</span>
+                    </div>
+
+                    {% if product.is_best_seller %}
+                    <span class="badge bg-danger position-absolute top-0 start-0 m-3 text-uppercase font-display" style="font-size: 10px; tracking: 0.1em;">BEST SELLER</span>
+                    {% endif %}
+                    
+                    <!-- Product Image -->
+                    <div class="product-image-wrapper text-center">
+                        <img src="{{ product.image }}" alt="{{ product.name }}" class="img-fluid product-img">
+                    </div>
+                    
+                    <!-- Product Details -->
+                    <div class="flex-grow-1 d-flex flex-column">
+                        <div class="d-flex align-items-center gap-2 mb-2 text-danger">
+                            <div class="d-flex">
+                                {% for i in range(5) %}
+                                <span class="material-symbols-outlined text-sm" {% if i < product.spicy_level %}style="font-variation-settings: 'FILL' 1;"{% endif %}>
+                                    local_fire_department
+                                </span>
+                                {% endfor %}
+                            </div>
+                            <span class="text-xs text-uppercase tracking-widest font-display">Level {{ product.level }}</span>
+                        </div>
+                        <h3 class="text-white fs-5 mb-2">{{ product.name }}</h3>
+                        <p class="text-secondary small mb-4 flex-grow-1">{{ product.description }}</p>
+                    </div>
+                    
+                    <!-- Buy / Details buttons -->
+                    <div class="d-flex flex-column gap-2 mt-auto pt-3 border-top border-secondary border-opacity-10">
+                        <div class="d-flex align-items-center justify-content-between mb-2">
+                            <span class="text-secondary text-xs">Harga:</span>
+                            <span class="text-danger font-display font-weight-bold fs-4">{{ product.price | rupiah }}</span>
+                        </div>
+                        <div class="d-grid gap-2">
+                            <a href="{{ url_for('product_detail', product_id=product.id) }}" class="btn btn-outline-light py-2">Lihat Detail</a>
+                            <a href="{{ url_for('checkout', product_id=product.id, qty=1) }}" class="btn btn-danger py-2">Beli Sekarang</a>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+            {% endfor %}
+        </section>
+
+    </div>
+</main>
+
+<style>
+.header-glow {
+    position: absolute;
+    top: -50%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 280px;
+    height: 280px;
+    background: radial-gradient(circle, rgba(255, 83, 91, 0.12) 0%, transparent 70%);
+    filter: blur(80px);
+    pointer-events: none;
+}
+.max-w-700 {
+    max-width: 700px;
+}
+</style>
+{% endblock %}

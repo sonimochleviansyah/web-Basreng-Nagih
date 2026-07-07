@@ -1,0 +1,316 @@
+/* Custom Styling for Basreng Nagih */
+
+:root {
+    --primary-red: #ff535b;
+    --primary-red-hover: #e03d45;
+    --secondary-orange: #ff7f1c;
+    --bold-black: #111111;
+    --dark-surface: #181818;
+    --on-surface: #e5e2e1;
+    --on-surface-variant: #e4bebc;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --font-display: 'Montserrat', sans-serif;
+    --font-body: 'Inter', sans-serif;
+}
+
+body {
+    background-color: var(--bold-black) !important;
+    color: var(--on-surface) !important;
+    font-family: var(--font-body) !important;
+    overflow-x: hidden;
+    padding-top: 86px; /* Space for fixed navbar */
+}
+
+/* Typography Overrides */
+h1, h2, h3, h4, h5, h6, .brand-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+}
+
+.display-large {
+    font-size: 4.5rem;
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+}
+
+@media (max-width: 768px) {
+    .display-large {
+        font-size: 2.8rem;
+    }
+}
+
+/* Custom Navbar */
+.custom-navbar {
+    background: rgba(17, 17, 17, 0.8) !important;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--glass-border);
+    box-shadow: 0 0 20px rgba(255, 179, 177, 0.08);
+}
+
+.custom-navbar .navbar-brand {
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--primary-red) !important;
+    letter-spacing: -0.05em;
+}
+
+.custom-navbar .nav-link {
+    color: var(--on-surface) !important;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: color 0.3s ease;
+    padding: 0.5rem 1.2rem !important;
+}
+
+.custom-navbar .nav-link:hover, 
+.custom-navbar .nav-link.active {
+    color: var(--primary-red) !important;
+}
+
+.nav-icon {
+    color: var(--primary-red);
+    font-size: 24px;
+    transition: transform 0.2s ease;
+}
+
+.nav-icon:hover {
+    transform: scale(1.15);
+}
+
+/* Glassmorphism Cards */
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.glass-card:hover {
+    border-color: rgba(255, 83, 91, 0.3);
+}
+
+/* Glow Shadows */
+.glow-red {
+    box-shadow: 0 10px 30px rgba(255, 83, 91, 0.12);
+}
+
+.glow-red:hover {
+    box-shadow: 0 15px 35px rgba(255, 83, 91, 0.2);
+}
+
+.glow-orange {
+    box-shadow: 0 10px 30px rgba(255, 127, 28, 0.15);
+}
+
+/* Custom Buttons */
+.btn-danger {
+    background-color: var(--primary-red) !important;
+    border-color: var(--primary-red) !important;
+    color: #5b000e !important;
+    font-weight: 800;
+    font-family: var(--font-display);
+    border-radius: 8px;
+    padding: 12px 24px;
+    transition: all 0.3s ease;
+}
+
+.btn-danger:hover {
+    background-color: var(--primary-red-hover) !important;
+    border-color: var(--primary-red-hover) !important;
+    box-shadow: 0 0 20px var(--primary-red);
+    transform: translateY(-2px);
+}
+
+.btn-danger:active {
+    transform: translateY(0);
+}
+
+.btn-outline-light {
+    border-color: var(--glass-border) !important;
+    background: rgba(255, 255, 255, 0.05) !important;
+    border-radius: 8px;
+    padding: 12px 24px;
+    font-weight: 700;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-light:hover {
+    background: rgba(255, 255, 255, 0.15) !important;
+    border-color: rgba(255, 255, 255, 0.3) !important;
+    transform: translateY(-2px);
+}
+
+/* Form Inputs */
+.glass-input {
+    background: rgba(0, 0, 0, 0.4) !important;
+    border: 1px solid var(--glass-border) !important;
+    color: var(--on-surface) !important;
+    padding: 14px 18px !important;
+    border-radius: 8px !important;
+    transition: all 0.3s ease !important;
+}
+
+.glass-input::placeholder {
+    color: rgba(229, 226, 225, 0.4);
+}
+
+.glass-input:focus {
+    border-color: var(--secondary-orange) !important;
+    box-shadow: 0 0 15px rgba(255, 127, 28, 0.25) !important;
+    outline: none !important;
+    background: rgba(0, 0, 0, 0.6) !important;
+}
+
+/* Selection Override */
+.selection-red *::selection {
+    background-color: var(--primary-red);
+    color: #5b000e;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bold-black);
+}
+::-webkit-scrollbar-thumb {
+    background: #353534;
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-red);
+}
+
+/* Product Cards */
+.product-card {
+    position: relative;
+    overflow: visible;
+    margin-top: 50px;
+}
+
+.product-image-wrapper {
+    position: relative;
+    margin-top: -80px;
+    margin-bottom: 20px;
+}
+
+.product-img {
+    max-height: 180px;
+    width: auto;
+    object-fit: contain;
+    transition: transform 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+    filter: drop-shadow(0 15px 20px rgba(0,0,0,0.6));
+}
+
+.product-card:hover .product-img {
+    transform: scale(1.1) translateY(-10px);
+}
+
+.rating-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(17, 17, 17, 0.7);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(10px);
+    border-radius: 50px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* Filter Chips */
+.filter-btn {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    color: var(--on-surface);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    padding: 10px 24px;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+}
+
+.filter-btn:hover {
+    background: rgba(255, 83, 91, 0.1);
+    border-color: rgba(255, 83, 91, 0.5);
+    color: var(--on-surface);
+}
+
+.filter-btn.active {
+    background: var(--primary-red) !important;
+    border-color: var(--primary-red) !important;
+    color: #5b000e !important;
+}
+
+/* Detail page styling */
+.product-detail-img-container {
+    position: relative;
+}
+
+.product-detail-img-container::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 75%;
+    height: 75%;
+    background: radial-gradient(circle, rgba(255, 83, 91, 0.15) 0%, transparent 70%);
+    z-index: -1;
+    filter: blur(35px);
+}
+
+.product-detail-img {
+    max-height: 400px;
+    width: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 20px 30px rgba(0,0,0,0.7));
+}
+
+/* Custom form validation alerts */
+.alert-error {
+    background: rgba(230, 57, 70, 0.15);
+    border: 1px solid rgba(230, 57, 70, 0.3);
+    color: #ffb4ab;
+    border-radius: 8px;
+}
+
+.alert-success {
+    background: rgba(40, 167, 69, 0.15);
+    border: 1px solid rgba(40, 167, 69, 0.3);
+    color: #7ee081;
+    border-radius: 8px;
+}
+
+/* Success order overlay card */
+.success-card {
+    border-top: 5px solid #28a745 !important;
+}
+
+/* Custom radio checkmark */
+.payment-label {
+    cursor: pointer;
+    border: 1px solid var(--glass-border);
+    transition: all 0.3s ease;
+}
+
+.payment-label:hover {
+    border-color: var(--primary-red);
+}
+
+.payment-radio:checked + .payment-label {
+    border-color: var(--primary-red);
+    background: rgba(255, 83, 91, 0.08) !important;
+}
